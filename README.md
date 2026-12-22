@@ -10,8 +10,8 @@ Kubernetes-native, GitOps-driven LLMOps showcase running in GitHub Codespaces on
 
 ## Verified Results
 - **Prefix-Cache Benchmark (`benchmarks/prefix_cache_bench.py` against `apexinfer-gateway`):**
-  - Uncached: `34.76 ms` mean, `134.13 ms` p95
-  - Prefix-cache warm: `9.51 ms` mean, `13.81 ms` p95 (~72.6% lower mean, ~89.7% lower p95)
+  - Uncached (`finance-lora-v1`, 200 OK): `505.24 ms` mean, `771.62 ms` p95
+  - Prefix-cache warm (`finance-lora-v1`, 200 OK): `485.36 ms` mean, `755.78 ms` p95 (~3.9% lower mean, ~2.1% lower p95 on `llm-d-inference-sim`)
 - **Automated Canary Rollback:** Confirmed `AnalysisRunFailed` (`failureLimit: 2`), `RolloutAborted`, and `SwitchService` back to the stable ReplicaSet (`6d9fbf99d4`).
 
 ## Known Cluster Notes
