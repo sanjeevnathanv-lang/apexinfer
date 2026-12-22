@@ -9,15 +9,14 @@ spec:
     canary:
       canaryService: finance-lora-canary
       stableService: finance-lora-stable
-      analysis:
-        templates:
-          - templateName: lora-canary-health
-        startingStep: 1
       steps:
         - setWeight: 20
-        - pause: {duration: 20s}
+        - pause: {duration: 15s}
+        - analysis:
+            templates:
+              - templateName: lora-canary-health
         - setWeight: 50
-        - pause: {duration: 20s}
+        - pause: {duration: 15s}
         - setWeight: 100
   selector:
     matchLabels:
