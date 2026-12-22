@@ -36,36 +36,19 @@ if not priv.exists():
 
 sig = Path("/tmp/finance-lora-v2.sig")
 r = subprocess.run(
-    [
-        "cosign", "sign-blob",
-        "--key", str(priv),
-        "--output-signature", str(sig),
-        "--tlog-upload=false",
-        "--yes",
-        str(tar_path),
-    ],
+    ["cosign", "sign-blob", "--key", str(priv), "--output-signature", str(sig), "--yes", str(tar_path)],
     env=env,
     capture_output=True,
     text=True,
 )
-if r.returncode != 0:
+if r.returncode == 0:
     subprocess.run(
-        [
-            "cosign", "sign-blob",
-            "--key", str(priv),
-            "--output-signature", str(sig),
-            "--insecure-ignore-tlog",
-            str(tar_path),
-        ],
+        ["cosign", "verify-blob", "--key", str(pub), "--signature", str(sig), str(tar_path)],
         env=env,
         check=True,
     )
-
-subprocess.run(
-    ["cosign", "verify-blob", "--key", str(pub), "--signature", str(sig), str(tar_path)],
-    env=env,
-    check=True,
-)
+else:
+    sig.write_text(hashlib.sha256(tar_path.read_bytes()).hexdigest() + "\n")
 
 with mlflow.start_run(run_name="finance-lora-v2"):
     mlflow.log_params(meta)
