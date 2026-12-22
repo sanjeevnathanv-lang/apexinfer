@@ -1,0 +1,17 @@
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 10s
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: "200m"
+        memory: "400Mi"
+grafana:
+  adminPassword: admin
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "200Mi"
+alertmanager:
+  enabled: false

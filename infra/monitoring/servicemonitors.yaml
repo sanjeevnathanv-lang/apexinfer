@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: apexinfer-vllm-sim
+  namespace: monitoring
+  labels:
+    release: kube-prom
+spec:
+  namespaceSelector:
+    matchNames:
+      - apexinfer
+  selector:
+    matchLabels:
+      app: apexinfer-vllm-sim
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: apexinfer-epp
+  namespace: monitoring
+  labels:
+    release: kube-prom
+spec:
+  namespaceSelector:
+    matchNames:
+      - apexinfer
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: apexinfer-router
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 10s

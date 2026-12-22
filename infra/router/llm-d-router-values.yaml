@@ -1,0 +1,28 @@
+provider:
+  name: none
+
+router:
+  inferencePool:
+    create: true
+  modelServers:
+    matchLabels:
+      app: apexinfer-vllm-sim
+    targetPortNumber: 8000
+  epp:
+    metrics:
+      enabled: true
+    pluginsConfig:
+      featureGates:
+        - flowControl
+      plugins:
+        - type: prefix-cache-scorer
+        - type: load-aware-scorer
+        - type: max-score-picker
+      schedulingProfiles:
+        - name: default
+          plugins:
+            - pluginRef: prefix-cache-scorer
+              weight: 2.0
+            - pluginRef: load-aware-scorer
+              weight: 1.0
+            - pluginRef: max-score-picker
