@@ -2,7 +2,7 @@ import json, os, statistics, time, urllib.request
 URL = os.getenv("APEXINFER_URL", "http://127.0.0.1:18080/v1/completions")
 PREFIX = "System: ApexInfer financial auditor. Check Q3 covenants. "
 def hit(prompt):
-    body = json.dumps({"model": "finance-lora-v2", "prompt": prompt, "max_tokens": 32}).encode()
+    body = json.dumps({"model": "finance-lora-v1", "prompt": prompt, "max_tokens": 32}).encode()
     req = urllib.request.Request(URL, data=body, headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
     try:
