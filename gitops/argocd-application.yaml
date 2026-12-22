@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: apexinfer-gitops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sanjeevnathanv-lang/apexinfer.git
+    targetRevision: main
+    path: gitops/rollouts
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: apexinfer
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

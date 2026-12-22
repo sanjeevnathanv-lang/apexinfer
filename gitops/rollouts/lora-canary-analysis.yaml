@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: lora-canary-health
+  namespace: apexinfer
+spec:
+  metrics:
+    - name: gateway-v1-reachable
+      interval: 15s
+      successCondition: result == "200" || result == "400" || result == "404" || result == "422"
+      failureLimit: 2
+      provider:
+        web:
+          url: "http://apexinfer-vllm-sim.apexinfer.svc.cluster.local:8000/health"
+          timeoutSeconds: 5
